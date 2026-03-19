@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kerala CCTV Experts | Guardian Cam Solutions</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Bootstrap JS (for modal behaviour only, no extra style conflict) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f9fafc;
+      color: #1e2a41;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ----- NAVIGATION (clean, modern) ----- */
+    nav {
+      background: #0b1a33;
+      color: white;
+      padding: 0.8rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .nav-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #ffd966, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .menu-toggle {
+      font-size: 2rem;
+      cursor: pointer;
+      display: none;
+      color: white;
+    }
+    #menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+    #menu li a {
+      color: #f0f4ff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: 0.2s;
+      padding: 0.5rem 0.2rem;
+      border-bottom: 2px solid transparent;
+    }
+    #menu li a:hover {
+      border-bottom-color: #f5c542;
+      color: #ffe484;
+    }
+    .login-btn {
+      background: #f5c542;
+      color: #0b1a33 !important;
+      padding: 0.5rem 1.5rem !important;
+      border-radius: 40px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .login-btn:hover {
+      background: #ffd966;
+      border-bottom-color: transparent !important;
+    }
+
+    /* ----- floating action buttons (always visible) ----- */
+    .float {
+      position: fixed;
+      width: 55px;
+      height: 55px;
+      bottom: 30px;
+      background: #25d366;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 28px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+    .float.whatsapp {
+      right: 30px;
+      background: #25d366;
+    }
+    .float.call {
+      right: 100px;
+      background: #1e7ab9;
+    }
+    .float:hover {
+      transform: scale(1.1);
+      filter: brightness(1.1);
+    }
+
+    /* ----- CAROUSEL HERO (robust, video friendly) ----- */
+    .carousel-hero {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      height: 85vh;
+      min-height: 600px;
+      background: #0b1a33;
+    }
+    .carousel-inner {
+      height: 100%;
+      width: 100%;
+      position: relative;
+    }
+    .carousel-item {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      pointer-events: none;
+    }
+    .carousel-item.active {
+      opacity: 1;
+      z-index: 2;
+      pointer-events: auto;
+    }
+    .carousel-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-caption {
+      position: absolute;
+      top: 50%;
+      left: 10%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      color: white;
+      padding: 2.2rem 2.8rem;
+      border-radius: 30px;
+      max-width: 600px;
+      border-left: 6px solid #f5c542;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.5);
+      text-align: left;
+    }
+    .carousel-caption h1 {
+      font-size: 2.7rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .carousel-caption p {
+      font-size: 1.2rem;
+      margin-bottom: 1.8rem;
+      opacity: 0.9;
+    }
+    .carousel-caption button {
+      background: #f5c542;
+      color: #0b1a33;
+      border: none;
+      padding: 0.8rem 2.2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(245,197,66,0.3);
+      transition: 0.2s;
+    }
+    .carousel-caption button:hover {
+      background: #ffd966;
+      transform: scale(1.05);
+    }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+      z-index: 10;
+      transition: 0.2s;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .carousel-arrow:hover {
+      background: #f5c542;
+      color: #0b1a33;
+      border-color: transparent;
+    }
+    .arrow-left { left: 30px; }
+    .arrow-right { right: 30px; }
+    .carousel-dots {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      gap: 14px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid transparent;
+    }
+    .dot.active {
+      background: #f5c542;
+      transform: scale(1.2);
+      border-color: white;
+    }
+
+    /* ----- MAIN ABOUT SECTION (refined) ----- */
+    main#about {
+      max-width: 1300px;
+      margin: 5rem auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+    }
+    .about-text {
+      flex: 2;
+    }
+    .about-text h2 {
+      font-size: 2.8rem;
+      border-left: 10px solid #f5c542;
+      padding-left: 1.8rem;
+      margin-bottom: 1.8rem;
+      font-weight: 700;
+    }
+    .about-text p {
+      font-size: 1.2rem;
+      color: #2e3b4e;
+      line-height: 1.8;
+      text-align: justify;
+    }
+    main#about img {
+      flex: 1;
+      max-width: 400px;
+      border-radius: 40px;
+      box-shadow: 0 30px 40px -20px #00000060;
+      transition: 0.4s;
+      border: 4px solid #ffffff;
+    }
+    main#about img:hover {
+      transform: rotate(2deg) scale(1.02);
+    }
+
+    /* ----- SERVICES (gallery) ----- */
+    #service {
+      background: #eef2f7;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+    #service h2 {
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      font-weight: 700;
+      color: #0b1a33;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .gallery-item {
+      background: white;
+      border-radius: 40px;
+      overflow: hidden;
+      width: 300px;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+      transition: 0.3s;
+    }
+    .gallery-item:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 30px 40px -5px #0b1a3360;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .desc {
+      padding: 1.3rem 1rem;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #0b1a33;
+    }
+
+    /* ----- SHOP SECTION (cards) ----- */
+    #shop {
+      max-width: 1300px;
+      margin: 5rem auto;
+      padding: 0 2rem;
+    }
+    #shop h2 {
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      font-weight: 700;
+      color: #0b1a33;
+      text-align: center;
+    }
+    .shop-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .product {
+      background: white;
+      border-radius: 30px;
+      width: 280px;
+      padding: 1.8rem 1.2rem 1.8rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: 0.3s;
+      border: 1px solid #e0e7f0;
+    }
+    .product:hover {
+      box-shadow: 0 30px 50px -15px #0b1a33;
+      transform: scale(1.02);
+    }
+    .product img {
+      width: 100%;
+      height: 170px;
+      object-fit: contain;
+      margin-bottom: 1.2rem;
+    }
+    .product h3 {
+      font-size: 1.4rem;
+      margin: 0.6rem 0;
+    }
+    .price {
+      color: #c26e00;
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 0.5rem 0;
+    }
+    .product button {
+      background: #0b1a33;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .product button:hover {
+      background: #f5c542;
+      color: #0b1a33;
+    }
+
+    /* ----- PROFESSIONAL FOOTER (clean & elaborate) ----- */
+    .professional-footer {
+      background: #0b1a33;
+      color: #d3e0f0;
+      padding: 3rem 2rem 1rem;
+      margin-top: 4rem;
+    }
+    .footer-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem;
+    }
+    .footer-col h3 {
+      color: white;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffd966, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+    .footer-tagline {
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-links a {
+      color: white;
+      background: #1f3450;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .social-links a:hover {
+      background: #f5c542;
+      color: #0b1a33;
+    }
+    .footer-links {
+      list-style: none;
+    }
+    .footer-links li {
+      margin-bottom: 0.7rem;
+    }
+    .footer-links a {
+      color: #b6c9f0;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .footer-links a:hover {
+      color: #f5c542;
+      padding-left: 5px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .contact-item i {
+      width: 25px;
+      color: #f5c542;
+    }
+    .contact-item a {
+      color: #d3e0f0;
+      text-decoration: none;
+    }
+    .contact-item a:hover {
+      color: #f5c542;
+    }
+    .business-hours p {
+      margin: 0.5rem 0;
+    }
+    .newsletter-input {
+      display: flex;
+      margin-top: 1.2rem;
+      background: #1f3450;
+      border-radius: 60px;
+      overflow: hidden;
+      border: 1px solid #2f4a72;
+    }
+    .newsletter-input input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      color: white;
+      outline: none;
+    }
+    .newsletter-input input::placeholder {
+      color: #9ab0d0;
+    }
+    .newsletter-input button {
+      background: #f5c542;
+      border: none;
+      padding: 0 1.2rem;
+      font-size: 1.2rem;
+      color: #0b1a33;
+      cursor: pointer;
+    }
+    .footer-bottom {
+      max-width: 1300px;
+      margin: 2rem auto 0;
+      padding-top: 1.8rem;
+      border-top: 1px solid #1f3450;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      color: #a0b6d9;
+      font-size: 0.95rem;
+    }
+    .footer-bottom-links a {
+      color: #a0b6d9;
+      text-decoration: none;
+      margin: 0 0.7rem;
+    }
+    .footer-bottom-links a:hover {
+      color: #f5c542;
+    }
+    .payment-methods i {
+      font-size: 1.8rem;
+      margin: 0 0.3rem;
+      color: #cbdaf5;
+    }
+
+    /* ----- MODAL (login + register + buy now) custom ----- */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      background-color: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+    }
+    .modal-content {
+      background: white;
+      margin: 5% auto;
+      padding: 2.4rem;
+      max-width: 420px;
+      border-radius: 40px;
+      box-shadow: 0 30px 60px #00000060;
+      position: relative;
+    }
+    .close {
+      position: absolute;
+      right: 30px;
+      top: 20px;
+      font-size: 2.8rem;
+      cursor: pointer;
+      color: #888;
+    }
+    .close:hover {
+      color: #0b1a33;
+    }
+    .modal-content h2 {
+      margin-bottom: 1.8rem;
+      color: #0b1a33;
+    }
+    .modal-content input,
+    .modal-content select,
+    .modal-content textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      margin: 0.8rem 0;
+      border: 1px solid #ccc;
+      border-radius: 60px;
+      font-size: 1rem;
+      background: white;
+    }
+    .modal-content textarea {
+      border-radius: 30px;
+      resize: vertical;
+    }
+    .modal-content button[type="submit"],
+    .modal-content button.buy-submit {
+      background: #f5c542;
+      color: #0b1a33;
+      border: none;
+      padding: 1rem;
+      width: 100%;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 1rem 0;
+      cursor: pointer;
+    }
+    .btn-primary, .btn-danger {
+      background: #0b1a33;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 600;
+    }
+    .btn-danger {
+      background: #b02a37;
+    }
+    /* product badge inside buy modal */
+    .product-badge {
+      background: #f0f4fa;
+      padding: 0.6rem 1rem;
+      border-radius: 60px;
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #0b1a33;
+    }
+
+    /* ----- responsive adjustments ----- */
+    @media (max-width: 1000px) {
+      .footer-container { grid-template-columns: repeat(2, 1fr); }
+      main#about { flex-direction: column; }
+    }
+    @media (max-width: 800px) {
+      .menu-toggle { display: block; }
+      #menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: #10223b;
+        padding: 1.5rem 0;
+        margin-top: 1rem;
+        border-radius: 30px;
+      }
+      #menu.active { display: flex; }
+      .carousel-caption { left: 5%; right: 5%; max-width: none; }
+    }
+    @media (max-width: 600px) {
+      .footer-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION (responsive) -->
+<nav>
+  <div class="nav-container">
+    <div class="logo">Guardian Cam Solutions</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <ul id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#service">Service</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="login-btn" onclick="openModal()">Login</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== CAROUSEL HERO (polished) ===== -->
+<section class="carousel-hero" id="home">
+  <div class="carousel-inner" id="carouselSlides">
+    <!-- Slide 1 (video) -->
+    <div class="carousel-item active">
+      <video autoplay muted loop playsinline>
+        <source src="video1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="carousel-caption">
+        <h1>Professional CCTV Installation in Palakkad</h1>
+        <p>Affordable & Reliable CCTV Camera Installation for Homes & Offices in Kerala</p>
+        <button>Explore Packages</button>
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <video autoplay muted loop playsinline>
+        <source src="video3.mp4" type="video/mp4">
+      </video>
+      <div class="carousel-caption">
+        <h1>Smart Security Solutions</h1>
+        <p>Remote monitoring, motion detection, 24/7 surveillance for peace of mind.</p>
+        <button>Explore Packages</button>
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <video autoplay muted loop playsinline>
+        <source src="video2.mp4" type="video/mp4">
+      </video>
+      <div class="carousel-caption" style="color:black;">
+        <h1 style="color:white;">24/7 Emergency Support</h1>
+        <p style="color:white;">Round-the-clock service and maintenance. Always here to help.</p>
+        <button>Explore Packages</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- arrows -->
+  <div class="carousel-arrow arrow-left" id="arrowLeft"><i class="fas fa-chevron-left"></i></div>
+  <div class="carousel-arrow arrow-right" id="arrowRight"><i class="fas fa-chevron-right"></i></div>
+  <!-- dots -->
+  <div class="carousel-dots" id="carouselDots">
+    <span class="dot active" data-index="0"></span>
+    <span class="dot" data-index="1"></span>
+    <span class="dot" data-index="2"></span>
+  </div>
+</section>
+
+<!-- Floating buttons -->
+<a href="https://wa.me/918921518529" class="float whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+<a href="tel:918921518529" class="float call"><i class="fa-solid fa-phone"></i></a>
+
+<!-- ABOUT SECTION -->
+<main id="about">
+  <div class="about-text">
+    <h2>About Us</h2>
+    <p>Our project focuses on developing an advanced CCTV surveillance system to enhance security and monitoring. We aim to provide a reliable, cost-effective, and easy-to-use security solution for homes, businesses, and institutions. Using modern camera technology, digital recording systems, and remote access features, our CCTV system helps users monitor activities in real time and review footage whenever needed. Our CCTV services include installation, maintenance, and system upgrades for homes, offices, shops, and industries. With 24/7 surveillance and smart monitoring features, we help you prevent theft and keep your property secure. Choose our trusted CCTV service for dependable protection and professional support.</p>
+  </div>
+  <img src="cctv.webp" alt="CCTV camera illustration">
+</main>
+
+<!-- SERVICES SECTION -->
+<section id="service">
+  <h2>Our Services</h2>
+  <div class="gallery">
+    <div class="gallery-item"><img src="cctv1.jpeg" alt="service"><div class="desc">Professional CCTV Installation & Service</div></div>
+    <div class="gallery-item"><img src="cctv2.jpeg" alt="service"><div class="desc">Smart CCTV Solutions at Affordable Prices</div></div>
+    <div class="gallery-item"><img src="image1.jpg" alt="service"><div class="desc">Reliable CCTV for Home & Business</div></div>
+  </div>
+</section>
+
+<!-- SHOP SECTION with BUY NOW triggers -->
+<section id="shop">
+  <h2>Shop Cameras & Gear</h2>
+  <div class="shop-container">
+    <div class="product" data-product="Infrared Night Vision" data-price="2000">
+      <img src="cctv6.jpg" alt="Infrared Camera">
+      <h3>Infrared Night Vision</h3>
+      <h5 class="price">₹2000</h5>
+      <p>Night vision IR LEDs, range 10‑30ft.</p>
+      <button class="buy-now-trigger">Buy Now</button>
+    </div>
+    <div class="product" data-product="Bullet CCTV Camera" data-price="2500">
+      <img src="cctv4.jpg" alt="Bullet Camera">
+      <h3>Bullet CCTV Camera</h3>
+      <h5 class="price">₹2500</h5>
+      <p>Outdoor security, long‑range viewing.</p>
+      <button class="buy-now-trigger">Buy Now</button>
+    </div>
+    <div class="product" data-product="PTZ Security Camera" data-price="5500">
+      <img src="cctv5.jpg" alt="PTZ Camera">
+      <h3>PTZ Security Camera</h3>
+      <h5 class="price">₹5500</h5>
+      <p>Pan‑tilt‑zoom, 360° coverage, remote.</p>
+      <button class="buy-now-trigger">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- PROFESSIONAL FOOTER (enhanced) -->
+<footer class="professional-footer" id="contact">
+  <div class="footer-container">
+    <!-- col1 -->
+    <div class="footer-col">
+      <div class="footer-logo">Guardian Cam Solutions</div>
+      <p class="footer-tagline">Kerala's trusted CCTV experts. Securing homes & businesses with cutting-edge technology.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <!-- col2 quick links -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#service">Services</a></li><li><a href="#shop">Shop</a></li><li><a href="#contact">Contact</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+    <!-- col3 services -->
+    <div class="footer-col">
+      <h3>Our Services</h3>
+      <ul class="footer-links">
+        <li><a href="#">CCTV Installation</a></li><li><a href="#">24/7 Monitoring</a></li><li><a href="#">Maintenance & Repair</a></li><li><a href="#">Smart Home Security</a></li><li><a href="#">Access Control</a></li><li><a href="#">Fire Alarms</a></li><li><a href="#">Video Door Phones</a></li>
+      </ul>
+    </div>
+    <!-- col4 contact -->
+    <div class="footer-col">
+      <h3>Get In Touch</h3>
+      <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>#42, Civil Station Road, Palakkad, Kerala - 678001</span></div>
+      <div class="contact-item"><i class="fas fa-phone-alt"></i><a href="tel:918921518529">+91 89215 18529</a></div>
+      <div class="contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/918921518529" target="_blank">+91 89215 18529</a></div>
+      <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:security@guardiancam.in">security@guardiancam.in</a></div>
+      <div class="business-hours">
+        <p><i class="far fa-clock"></i> Mon-Sat: 8:00 AM - 8:00 PM</p>
+        <p><i class="far fa-clock"></i> Sun: 10:00 AM - 4:00 PM</p>
+        <p><i class="fas fa-headset"></i> 24/7 Emergency Support</p>
+      </div>
+      <div class="newsletter-input">
+        <input type="email" placeholder="Email for updates"><button><i class="fas fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="copyright">&copy; 2025 Guardian Cam Solutions. All rights reserved. | Designed in Kerala</div>
+    <div class="footer-bottom-links"><a href="#">Sitemap</a><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Disclaimer</a></div>
+    <div class="payment-methods"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-rupay"></i><i class="fab fa-cc-paypal"></i><i class="fab fa-google-pay"></i></div>
+  </div>
+</footer>
+
+<!-- MODAL: login -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2>CCTV System Login</h2>
+    <form>
+      <input type="text" placeholder="Username" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+      <p>Register now! <button type="button" class="btn-primary" data-bs-toggle="modal" data-bs-target="#myModal" onclick="closeModal();openRegister();">Register</button></p>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: register -->
+<div class="modal" id="myModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeRegister()">&times;</span>
+    <h2>Create Account</h2>
+    <form>
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="text" placeholder="Username" required>
+      <input type="password" placeholder="Password" required>
+      <input type="password" placeholder="Confirm Password" required>
+      <p>Already have an account? <button type="button" class="btn-primary" onclick="closeRegister();openModal();">Login</button></p>
+    </form>
+  </div>
+</div>
+
+<!-- NEW MODAL: Buy Now (dynamic product) -->
+<div class="modal" id="buyNowModal">
+  <div class="modal-content">
+    <span class="close" onclick="closeBuyModal()">&times;</span>
+    <h2>Place Your Order</h2>
+    <div id="buyProductBadge" class="product-badge"></div>
+    <form id="buyForm" onsubmit="event.preventDefault(); alert('Order placed (demo). Thank you!'); closeBuyModal();">
+      <input type="text" id="buyName" placeholder="Your Full Name" required>
+      <input type="tel" id="buyPhone" placeholder="Phone Number" required>
+      <input type="email" id="buyEmail" placeholder="Email Address (optional)">
+      <textarea id="buyAddress" placeholder="Delivery Address" rows="2" required></textarea>
+      <select id="buyPayment" required>
+        <option value="" disabled selected>Select payment method</option>
+        <option value="cod">Cash on Delivery</option>
+        <option value="online">Online (UPI / Card)</option>
+      </select>
+      <button type="submit" class="buy-submit">Confirm Order</button>
+    </form>
+  </div>
+</div>
+
+<!-- combined JavaScript (carousel + modals + buy now) -->
+<script>
+  // ----- CAROUSEL LOGIC (robust with active class) -----
+  (function() {
+    const items = document.querySelectorAll('.carousel-item');
+    const dots = document.querySelectorAll('.dot');
+    const prev = document.getElementById('arrowLeft');
+    const next = document.getElementById('arrowRight');
+    let current = 0;
+
+    function showSlide(index) {
+      if (index < 0) index = items.length - 1;
+      if (index >= items.length) index = 0;
+      items.forEach((item, i) => {
+        item.classList.toggle('active', i === index);
+        dots[i]?.classList.toggle('active', i === index);
+      });
+      current = index;
+    }
+
+    prev?.addEventListener('click', () => showSlide(current - 1));
+    next?.addEventListener('click', () => showSlide(current + 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+
+    // autoplay
+    setInterval(() => showSlide(current + 1), 6000);
+    showSlide(0);
+  })();
+
+  // ----- MODAL FUNCTIONS (login / register) -----
+  function openModal() { 
+    document.getElementById('loginModal').style.display = 'block'; 
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() { 
+    document.getElementById('loginModal').style.display = 'none'; 
+    document.body.style.overflow = 'auto';
+  }
+  function openRegister() { 
+    document.getElementById('myModal').style.display = 'block'; 
+    document.body.style.overflow = 'hidden';
+  }
+  function closeRegister() { 
+    document.getElementById('myModal').style.display = 'none'; 
+    document.body.style.overflow = 'auto';
+  }
+  // ----- BUY MODAL functions -----
+  const buyModal = document.getElementById('buyNowModal');
+  const badge = document.getElementById('buyProductBadge');
+  let currentProduct = '';
+
+  function openBuyModal(productName, price) {
+    badge.innerText = `${productName}  |  ₹${price}`;
+    buyModal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+  function closeBuyModal() {
+    buyModal.style.display = 'none';
+    document.body.style.overflow = 'auto';
+    // optional: reset form
+    document.getElementById('buyForm').reset();
+  }
+
+  // attach click to all "Buy Now" buttons
+  document.querySelectorAll('.buy-now-trigger').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const productCard = this.closest('.product');
+      if (productCard) {
+        const productName = productCard.dataset.product || 'Product';
+        const price = productCard.dataset.price || 'N/A';
+        openBuyModal(productName, price);
+      }
+    });
+  });
+
+  // global click for modal background
+  window.onclick = function(e) {
+    if (e.target.classList.contains('modal')) {
+      e.target.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+  };
+
+  // responsive menu toggle
+  function toggleMenu() {
+    document.getElementById('menu').classList.toggle('active');
+  }
+
+  // make functions global (for onclick attributes)
+  window.openModal = openModal; window.closeModal = closeModal;
+  window.openRegister = openRegister; window.closeRegister = closeRegister;
+  window.openBuyModal = openBuyModal; window.closeBuyModal = closeBuyModal;
+  window.toggleMenu = toggleMenu;
+</script>
+</body>
+</html>
